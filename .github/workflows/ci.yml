@@ -32,6 +32,11 @@ jobs:
       - name: Validate composer.json and composer.lock
         run: composer validate --strict
 
+      - name: Audit Composer dependencies
+        if: matrix.php-version == '8.4'
+        continue-on-error: true
+        run: composer audit --locked
+
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
 
